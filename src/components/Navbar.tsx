@@ -7,9 +7,7 @@ import {
 } from "@phosphor-icons/react";
 import { lazy } from "react";
 import { useNavigate, useLocation } from "react-router";
-const AccountHandlerPopup = lazy(
-  () => import("./AccountHandlerForm/AccountHandlerPopup"),
-);
+const AccountHandlerPopup = lazy(() => import("./AccountHandlerPopup"));
 
 const navLinks: Array<{ name: string; path: string; icon: Icon }> = [
   { name: "Home", path: "/", icon: HouseSimpleIcon },
