@@ -28,13 +28,14 @@ export function getAPIfromLocal(storedName: string): typResult {
 export async function fetchDataFromAPILink(
   fetchLink: string,
   storeAsName: string,
+  signal?: AbortSignal,
 ): Promise<typResult> {
   const result: typResult = {
     data: null,
     error: null,
   };
   try {
-    const response = await fetch(fetchLink);
+    const response = await fetch(fetchLink, { signal });
     if (!response.ok) {
       result.error = Error(response.status.toString());
     } else {

@@ -2,18 +2,22 @@ import {
   createContext,
   useEffect,
   useState,
+  type Dispatch,
   type PropsWithChildren,
+  type SetStateAction,
 } from "react";
 import { fetchDataFromAPILink, getAPIfromLocal } from "../utilities/apiHelper";
 
-const [FREETOGAME_API, GAMERPOWER_API]: [string, string] = [
-  "https://www.freetogame.com/api/games",
-  "https://www.gamerpower.com/api/giveaways",
-];
 type typGameListContext = {
   freeToGamesList: Array<typFreeToGames>;
   gamerPowerList: Array<typGamerPower>;
 };
+
+const API: { FreeToGame: string; GamerPower: string } = {
+  FreeToGame: "https://www.freetogame.com/api/games",
+  GamerPower: "https://www.gamerpower.com/api/giveaways",
+};
+
 export const GamesListContext = createContext<typGameListContext>({
   freeToGamesList: [],
   gamerPowerList: [],
@@ -22,47 +26,40 @@ export const GamesListContext = createContext<typGameListContext>({
 export default function GamesListContextProvider({
   children,
 }: PropsWithChildren) {
-  const [freeToGamesList, setFreeToGamesList] = useState<typFreeToGames[] | []>(
+  const [freeToGamesList, setFreeToGamesList] = useState<Array<typFreeToGames>>(
     [],
   );
-  const [gamerPowerList, setGamerPowerList] = useState<typGamerPower[] | []>(
+  const [gamerPowerList, setGamerPowerList] = useState<Array<typGamerPower>>(
     [],
   );
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const local = getAPIfromLocal("freeToGamesData");
-    if (local.error) {
-      fetchDataFromAPILink(FREETOGAME_API, "freeToGamesData").then((result) => {
-        if (result.error) {
-          console.error(result.error);
-        } else {
-          setFreeToGamesList(result.data);
-        }
-      });
-    } else {
-      setFreeToGamesList(local.data);
-    }
-    return () => controller.abort();
-  }, []);
+  function useFetchFromAPI<Typ extends typGamerPower | typFreeToGames>(
+    setterFunction: Dispatch<SetStateAction<Array<Typ>>>,
+    url: string,
+    storedName: string,
+  ): void {
+    useEffect(() => {
+      const controller = new AbortController();
+      const local = getAPIfromLocal(storedName);
+      if (local.error) {
+        fetchDataFromAPILink(url, storedName, controller.signal).then(
+          (result) => {
+            if (result.error) {
+              console.error(result.error);
+            } else {
+              setterFunction(result.data);
+            }
+          },
+        );
+      } else {
+        setterFunction(local.data);
+      }
+      return () => controller.abort();
+    }, []);
+  }
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const local = getAPIfromLocal("gamerPowerData");
-    console.log("gamerPowerList");
-    if (local.error) {
-      fetchDataFromAPILink(GAMERPOWER_API, "gamerPowerData").then((result) => {
-        if (result.error) {
-          console.error(result.error);
-        } else {
-          setGamerPowerList(result.data);
-        }
-      });
-    } else {
-      setGamerPowerList(local.data);
-    }
-    return () => controller.abort();
-  }, []);
+  useFetchFromAPI(setFreeToGamesList, API.FreeToGame, "freeToGamesData");
+  useFetchFromAPI(setGamerPowerList, API.GamerPower, "gamerPowerData");
 
   return (
     <GamesListContext.Provider
