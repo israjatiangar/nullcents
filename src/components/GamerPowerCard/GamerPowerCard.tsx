@@ -1,7 +1,7 @@
+import { API } from "../../utilities/apiHelper";
 import { getLocaleDateString } from "../../utilities/DateAndTimeHelper";
 import FavouriteButton from "../FavouriteButton";
 
-const API_NAME = "GP"; //GP = GamerPower
 /** Return Daisy UI Cards with type typGamerPower  */
 export default function GamerPowerCard({ game }: { game: typGamerPower }) {
   return (
@@ -53,7 +53,7 @@ export default function GamerPowerCard({ game }: { game: typGamerPower }) {
 
       <FavouriteButton
         className={"absolute top-2 right-2"}
-        apiName={API_NAME}
+        apiName={API.name.GamerPower}
         GameId={game.id}
       />
     </article>

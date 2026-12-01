@@ -1,6 +1,5 @@
+import { API } from "../../utilities/apiHelper";
 import FavouriteButton from "../FavouriteButton";
-
-const API_NAME = "FTG"; //FTG = FreeToGame
 
 export default function FreeToGamesCard({ card }: { card: typFreeToGames }) {
   return (
@@ -61,7 +60,7 @@ export default function FreeToGamesCard({ card }: { card: typFreeToGames }) {
         </div>
         <FavouriteButton
           className="absolute top-2 left-2"
-          apiName={API_NAME}
+          apiName={API.name.FreeToGame}
           GameId={card.id}
         />
       </article>

@@ -6,16 +6,15 @@ import {
   type PropsWithChildren,
   type SetStateAction,
 } from "react";
-import { fetchDataFromAPILink, getAPIfromLocal } from "../utilities/apiHelper";
+import {
+  API,
+  fetchDataFromAPILink,
+  getAPIfromLocal,
+} from "../utilities/apiHelper";
 
 type typGameListContext = {
   freeToGamesList: Array<typFreeToGames>;
   gamerPowerList: Array<typGamerPower>;
-};
-
-const API: { FreeToGame: string; GamerPower: string } = {
-  FreeToGame: "https://www.freetogame.com/api/games",
-  GamerPower: "https://www.gamerpower.com/api/giveaways",
 };
 
 export const GamesListContext = createContext<typGameListContext>({
@@ -58,8 +57,8 @@ export default function GamesListContextProvider({
     }, []);
   }
 
-  useFetchFromAPI(setFreeToGamesList, API.FreeToGame, "freeToGamesData");
-  useFetchFromAPI(setGamerPowerList, API.GamerPower, "gamerPowerData");
+  useFetchFromAPI(setFreeToGamesList, API.url.FreeToGame, "freeToGamesData");
+  useFetchFromAPI(setGamerPowerList, API.url.GamerPower, "gamerPowerData");
 
   return (
     <GamesListContext.Provider

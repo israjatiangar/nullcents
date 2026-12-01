@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import {
   getCurrentDate,
   getLocaleDateString,
@@ -6,24 +6,26 @@ import {
 } from "../../utilities/DateAndTimeHelper";
 import { GamesListContext } from "../../contexts/GamesListContext";
 import FavouriteButton from "../FavouriteButton";
+import { API } from "../../utilities/apiHelper";
 
 export default function HeroBanner() {
-  const API_NAME = "GP"; //GamerPower
+  const today = new Date().toDateString();
   const now = getCurrentDate();
   const { gamerPowerList } = useContext(GamesListContext);
-  let HeroBannerList: Array<typGamerPower> = gamerPowerList;
-  if (HeroBannerList) {
-    HeroBannerList = HeroBannerList.filter(
-      (item) => new Date(item.end_date).getTime() >= now,
-    ).sort((itemA, itemB) =>
-      sortByDate(itemA.end_date, itemB.end_date, "Descending"),
-    );
-  }
+
+  const heroBannerList = useMemo(() => {
+    const now = getCurrentDate();
+    return gamerPowerList
+      .filter((item) => new Date(item.end_date).getTime() >= now)
+      .sort((itemA, itemB) =>
+        sortByDate(itemA.end_date, itemB.end_date, "Descending"),
+      );
+  }, [gamerPowerList, today]);
   const [count, setCount] = useState(0);
   const [timer, setTimer] = useState(0);
   const TICK = 125;
   const MAX_SLIDES = 5;
-  let featured = HeroBannerList[count];
+  let featured = heroBannerList[count];
 
   useEffect(() => {
     const timeoutID = setTimeout(() => {
@@ -74,7 +76,10 @@ export default function HeroBanner() {
             <p className="line-clamp-3 text-pretty">{featured.description}</p>
           </div>
           <div className="flex gap-2">
-            <FavouriteButton apiName={API_NAME} GameId={featured.id} />
+            <FavouriteButton
+              apiName={API.name.GamerPower}
+              GameId={featured.id}
+            />
             <a
               className="btn btn-soft btn-primary"
               href={featured.open_giveaway_url}

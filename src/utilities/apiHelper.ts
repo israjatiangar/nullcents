@@ -1,5 +1,19 @@
 import { minutesToMilliseconds } from "./DateAndTimeHelper";
 
+export const API: {
+  url: { FreeToGame: string; GamerPower: string };
+  name: { FreeToGame: typApiName; GamerPower: typApiName };
+} = {
+  url: {
+    FreeToGame: "https://www.freetogame.com/api/games",
+    GamerPower: "https://www.gamerpower.com/api/giveaways",
+  },
+  name: {
+    FreeToGame: "FTG",
+    GamerPower: "GP",
+  },
+};
+
 export function getAPIfromLocal(storedName: string): typResult {
   const result: typResult = {
     data: null,
