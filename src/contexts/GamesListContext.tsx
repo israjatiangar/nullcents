@@ -32,33 +32,48 @@ export default function GamesListContextProvider({
     [],
   );
 
-  function useFetchFromAPI<Typ extends typGamerPower | typFreeToGames>(
-    setterFunction: Dispatch<SetStateAction<Array<Typ>>>,
+  function useFetchFromAPI<T>(
+    setterFunction: Dispatch<SetStateAction<Array<T>>>,
     url: string,
     storedName: string,
   ): void {
     useEffect(() => {
       const controller = new AbortController();
-      const local = getAPIfromLocal(storedName);
-      if (local.error) {
-        fetchDataFromAPILink(url, storedName, controller.signal).then(
-          (result) => {
-            if (result.error) {
-              console.error(result.error);
-            } else {
-              setterFunction(result.data);
-            }
-          },
+      async function load() {
+        const local = await getAPIfromLocal<T>(storedName);
+        if (controller.signal.aborted) return;
+        if (local.error === null) {
+          setterFunction(local.data);
+          return;
+        }
+        const remote = await fetchDataFromAPILink<T>(
+          url,
+          storedName,
+          controller.signal,
         );
-      } else {
-        setterFunction(local.data);
+        if (controller.signal.aborted) return;
+        if (remote.error !== null) {
+          console.error(remote.error);
+          setterFunction([]);
+          return;
+        }
+        setterFunction(remote.data);
       }
+      load();
       return () => controller.abort();
     }, []);
   }
 
-  useFetchFromAPI(setFreeToGamesList, API.url.FreeToGame, "freeToGamesData");
-  useFetchFromAPI(setGamerPowerList, API.url.GamerPower, "gamerPowerData");
+  useFetchFromAPI<typFreeToGames>(
+    setFreeToGamesList,
+    API.url.FreeToGame,
+    "freeToGamesData",
+  );
+  useFetchFromAPI<typGamerPower>(
+    setGamerPowerList,
+    API.url.GamerPower,
+    "gamerPowerData",
+  );
 
   return (
     <GamesListContext.Provider

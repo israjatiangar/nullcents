@@ -4,7 +4,9 @@ const FreeToGamesCard = lazy(() => import("./FreeToGamesCard/FreeToGamesCard"));
 import { GamesListContext } from "../contexts/GamesListContext";
 import { ArrowUpIcon } from "@phosphor-icons/react";
 import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr";
-import FreeToGamesCardSkeleton from "./FreeToGamesCard/FreeToGamesCardSkeleton";
+import FreeToGamesCardSkeleton, {
+  FreeToGamesCardError,
+} from "./FreeToGamesCard/FreeToGamesCardSkeleton";
 
 export default function FreeToGamesGrid() {
   const [cardCount, setCardCount] = useState(20);
@@ -47,7 +49,6 @@ export default function FreeToGamesGrid() {
       prevCardsCount === 20 ? 40 : prevCardsCount === 40 ? 60 : 20,
     );
   }
-
   return (
     <>
       <form className="mb-6 filter">
@@ -71,28 +72,30 @@ export default function FreeToGamesGrid() {
         />
       </form>
       <div className="grid grid-cols-1 gap-4 transition-all transition-discrete duration-300 lg:grid-cols-2">
+        {displayCardsList.length <= 0 && <FreeToGamesCardError />}
         {displayCardsList.map((card, index) => (
           <Suspense key={index} fallback={<FreeToGamesCardSkeleton />}>
             <FreeToGamesCard card={card} />
           </Suspense>
         ))}
       </div>
-
-      <button
-        className="btn btn-primary my-2 w-fit"
-        onClick={() => changeDisplayListLength()}
-      >
-        {cardCount === 60 ? (
-          <>
-            <ArrowUpIcon /> View Less
-          </>
-        ) : (
-          <>
-            <ArrowDownIcon />
-            View More
-          </>
-        )}
-      </button>
+      {displayCardsList.length > 0 && (
+        <button
+          className="btn btn-primary my-2 w-fit"
+          onClick={() => changeDisplayListLength()}
+        >
+          {cardCount === 60 ? (
+            <>
+              <ArrowUpIcon /> View Less
+            </>
+          ) : (
+            <>
+              <ArrowDownIcon />
+              View More
+            </>
+          )}
+        </button>
+      )}
     </>
   );
 }

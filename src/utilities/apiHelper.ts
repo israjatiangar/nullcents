@@ -1,4 +1,5 @@
 import { minutesToMilliseconds } from "./DateAndTimeHelper";
+import { tryCatch } from "./tryCatch";
 
 export const API: {
   url: { FreeToGame: string; GamerPower: string };
@@ -14,55 +15,63 @@ export const API: {
   },
 };
 
-export function getAPIfromLocal(storedName: string): typResult {
-  const result: typResult = {
-    data: null,
-    error: null,
-  };
-  try {
-    const stored = localStorage.getItem(storedName);
-    if (stored) {
-      const storedData: typLocalData = JSON.parse(stored);
-      const expiry = new Date(storedData.expiresAt).getTime();
-      if (expiry > Date.now()) {
-        console.log("retrieved from local");
-        result.data = storedData.data;
-      } else {
-        result.error = Error("Local Data Expired");
-      }
-    } else {
-      result.error = Error("Local Data Empty");
-    }
-  } catch (err) {
-    result.error = err instanceof Error ? err : Error(String(err));
+export async function getAPIfromLocal<T>(
+  storedName: string,
+): Promise<typResult<Array<T>>> {
+  const [stored, error] = await tryCatch(() =>
+    localStorage.getItem(storedName),
+  );
+  if (error !== null) return { data: null, error };
+  if (stored === null)
+    return { data: null, error: new Error("Empty Cached Data") };
+
+  const [storedData, parseError] = await tryCatch<typLocalData<T>>(() =>
+    JSON.parse(stored),
+  );
+
+  if (parseError !== null) return { data: null, error: parseError };
+
+  const expiry = storedData?.expiresAt
+    ? new Date(storedData.expiresAt).getTime()
+    : new Date().getTime();
+
+  if (expiry - Date.now() <= 0) {
+    const error = new Error("Expired Data");
+    return { data: null, error };
   }
-  return result;
+  if (storedData?.data.length <= 0) {
+    const error = new Error("Empty Data");
+    return { data: null, error };
+  }
+
+  const data = storedData?.data ?? [];
+  return { data, error: null };
 }
 
-export async function fetchDataFromAPILink(
+export async function fetchDataFromAPILink<T>(
   fetchLink: string,
   storeAsName: string,
   signal?: AbortSignal,
-): Promise<typResult> {
-  const result: typResult = {
-    data: null,
-    error: null,
-  };
-  try {
-    const response = await fetch(fetchLink, { signal });
-    if (!response.ok) {
-      result.error = Error(response.status.toString());
-    } else {
-      result.data = await response.json();
-      const expiry = new Date(Date.now() + minutesToMilliseconds(10));
-      const localData: typLocalData = {
-        expiresAt: expiry,
-        data: result.data,
-      };
-      localStorage.setItem(storeAsName, JSON.stringify(localData));
-    }
-  } catch (err) {
-    result.error = err instanceof Error ? err : Error(String(err));
+): Promise<typResult<Array<T>>> {
+  const [response, error] = await tryCatch(() => fetch(fetchLink, { signal }));
+  if (error) {
+    return { data: null, error };
   }
-  return result;
+
+  if (!response.ok) {
+    const error = Error(response.status.toString());
+    return { data: null, error };
+  }
+
+  const [fetchedData, parseError] = await tryCatch(() => response.json());
+  if (parseError !== null) return { data: null, error: parseError };
+
+  const expiry = new Date(Date.now() + minutesToMilliseconds(10));
+
+  const localData: typLocalData<T> = {
+    expiresAt: expiry,
+    data: fetchedData,
+  };
+  localStorage.setItem(storeAsName, JSON.stringify(localData));
+  return { data: fetchedData, error: null };
 }

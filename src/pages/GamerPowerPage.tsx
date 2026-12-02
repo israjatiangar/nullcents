@@ -2,6 +2,7 @@ import { lazy, Suspense, useContext, useEffect, useState } from "react";
 import Section from "../components/Section";
 import { GamesListContext } from "../contexts/GamesListContext";
 import FreeToGamesCardSkeleton from "../components/FreeToGamesCard/FreeToGamesCardSkeleton";
+import { GamerPowerCardError } from "../components/GamerPowerCard/GamerPowerCardSkeleton";
 
 const GamerPowerCard = lazy(
   () => import("../components/GamerPowerCard/GamerPowerCard"),
@@ -47,7 +48,8 @@ export default function FreeToGamesPage() {
         <header className="w-full">
           <h2 className="text-4xl font-bold">Giveaways</h2>
         </header>
-        <div className="grid grid-cols-1 gap-4 transition-all transition-discrete duration-300 sm:grid-cols-2 md:grid-cols-3">
+        <div className="grid w-full grid-cols-1 place-items-center gap-4 transition-all transition-discrete duration-300 sm:grid-cols-2 md:grid-cols-3">
+          {displayList.length <= 0 && <GamerPowerCardError />}
           {displayList.map((card, index) => (
             <Suspense fallback={<FreeToGamesCardSkeleton />} key={index}>
               <GamerPowerCard game={card} key={index} />

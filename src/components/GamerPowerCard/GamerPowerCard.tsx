@@ -5,7 +5,7 @@ import FavouriteButton from "../FavouriteButton";
 /** Return Daisy UI Cards with type typGamerPower  */
 export default function GamerPowerCard({ game }: { game: typGamerPower }) {
   return (
-    <article className="card relative w-full max-w-sm shadow-sm hover:[&_img]:scale-105">
+    <article className="card relative w-full max-w-md shadow-sm hover:[&_img]:scale-105">
       <figure className="rounded-selector h-full w-full">
         <img
           className="h-full w-full object-cover duration-300"

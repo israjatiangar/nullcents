@@ -31,11 +31,16 @@ type typGamerPower = {
   gamerpower_url: string;
   open_giveaway: string;
 };
-type typLocalData = {
+type typLocalData<T> = {
   expiresAt: Date;
-  data: Array<typFreeToGames> | Array<typGamerPower> | [];
+  data: Array<T>;
 };
-type typResult = {
-  data: null | any;
-  error: null | Error;
-};
+type typResult<Data> =
+  | {
+      data: Data;
+      error: null;
+    }
+  | {
+      data: null;
+      error: Error;
+    };

@@ -1,3 +1,6 @@
+import { WarningIcon } from "@phosphor-icons/react/dist/ssr";
+import ReloadButton from "../ReloadButton";
+
 export default function GamerPowerCardSkeleton() {
   return (
     <article className="card bg-base-100 min-w-96 shadow-sm">
@@ -20,6 +23,24 @@ export default function GamerPowerCardSkeleton() {
           <div className="btn btn-accent skeleton w-28"></div>
           <div className="btn btn-soft btn-primary skeleton w-36"></div>
         </div>
+      </div>
+    </article>
+  );
+}
+
+export function GamerPowerCardError(): React.JSX.Element {
+  return (
+    <article
+      className="card bg-base-100 col-span-full min-h-72 w-full shadow-sm"
+      role="status"
+    >
+      <div className="card-body items-center justify-center text-center">
+        <WarningIcon weight="duotone" size="4rem" />
+        <h2 className="card-title">Wow, it's so empty</h2>
+        <p className="text-base-content/60 text-pretty">
+          No giveaways right now. Try again in a bit.
+        </p>
+        <ReloadButton />
       </div>
     </article>
   );

@@ -7,6 +7,7 @@ import {
 import { GamesListContext } from "../../contexts/GamesListContext";
 import FavouriteButton from "../FavouriteButton";
 import { API } from "../../utilities/apiHelper";
+import { HeroBannerError } from "./HeroBannerSkeleton";
 
 export default function HeroBanner() {
   const today = new Date().toDateString();
@@ -39,6 +40,9 @@ export default function HeroBanner() {
     return () => clearTimeout(timeoutID);
   }, [count, timer]);
 
+  if (heroBannerList.length <= 0) {
+    return <HeroBannerError />;
+  }
   return !featured ? null : (
     <article
       className="hero rounded-selector relative h-[75dvh] bg-size-[100%_100%] pb-4 duration-500 hover:bg-size-[105%_105%]"

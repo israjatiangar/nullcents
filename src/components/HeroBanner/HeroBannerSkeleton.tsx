@@ -1,3 +1,5 @@
+import { WarningIcon } from "@phosphor-icons/react";
+
 export default function HeroBannerSkeleton() {
   return (
     <div className="hero rounded-selector from-bg-base-50 min-h-[80dvh] bg-linear-0 to-black shadow-2xl">
@@ -21,6 +23,25 @@ export default function HeroBannerSkeleton() {
             <a className="btn skeleton w-28"></a>
             <a className="btn skeleton w-28"></a>
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function HeroBannerError() {
+  return (
+    <div
+      className="hero rounded-selector from-base-200 min-h-[80dvh] bg-linear-0 to-black shadow-2xl"
+      role="status"
+    >
+      <div className="hero-content text-center">
+        <div className="flex max-w-md flex-col items-center gap-2">
+          <WarningIcon weight="duotone" size="4rem" />
+          <h1 className="text-4xl font-bold">Wow, it's so empty</h1>
+          <p className="text-base-content/60 text-pretty">
+            Nothing to feature right now. Try again in a bit.
+          </p>
         </div>
       </div>
     </div>
