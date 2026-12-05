@@ -7,7 +7,7 @@ import GamerPowerCardSkeleton, {
 
 export default function CardsCaraousel() {
   const { gamerPowerList } = useContext(GamesListContext);
-  const count = [];
+  const count: Array<number> = [];
   for (let i = 0; i < 10; i++) {
     count.push(i);
   }

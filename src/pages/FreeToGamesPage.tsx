@@ -15,7 +15,7 @@ export default function FreeToGamesPage() {
   const { freeToGamesList } = useContext(GamesListContext);
   // const displayList = freeToGamesList?.slice(count[0], count[1]) ?? [];
   const [displayList, setDisplayList] = useState<Array<typFreeToGames>>([]);
-  const [pagination, setPagination]: [Array<number>, Function] = useState([]);
+  const [pagination, setPagination] = useState<Array<number>>([]);
 
   useEffect(() => {
     setDisplayList(freeToGamesList.slice(count[0], count[1]));
@@ -62,7 +62,7 @@ export default function FreeToGamesPage() {
             </Suspense>
           ))}
         </div>
-        {displayList?.length > DISPLAY_NUMBER && (
+        {freeToGamesList?.length > DISPLAY_NUMBER && (
           <div className="flex w-full justify-center gap-2">
             <button className="btn" onClick={() => Page.change(-1)}>
               «

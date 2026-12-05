@@ -53,7 +53,6 @@ export default function GamesListContextProvider({
         );
         if (controller.signal.aborted) return;
         if (remote.error !== null) {
-          console.error(remote.error);
           setterFunction([]);
           return;
         }
