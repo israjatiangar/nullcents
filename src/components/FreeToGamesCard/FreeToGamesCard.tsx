@@ -1,4 +1,5 @@
 import { API } from "../../utilities/apiHelper";
+import { haptics } from "../../utilities/haptics";
 import FavouriteButton from "../FavouriteButton";
 
 export default function FreeToGamesCard({ card }: { card: typFreeToGames }) {
@@ -48,12 +49,18 @@ export default function FreeToGamesCard({ card }: { card: typFreeToGames }) {
             </span>
           </p>
           <div className="card-actions sm:justify-end">
-            <a className="btn btn-primary" href={card.game_url} target="_blank">
+            <a
+              className="btn btn-primary"
+              href={card.game_url}
+              onClick={() => haptics.heavyTap()}
+              target="_blank"
+            >
               See Game
             </a>
             <a
               className="btn btn-soft"
               href={card.freetogame_profile_url}
+              onClick={() => haptics.tap()}
               target="_blank"
             >
               View More

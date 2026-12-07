@@ -2,6 +2,7 @@ import { useContext } from "react";
 import { FavouriteContext } from "../contexts/FavouriteContext";
 import { HeartIcon } from "@phosphor-icons/react";
 import { HeartBreakIcon } from "@phosphor-icons/react/dist/ssr";
+import { haptics } from "../utilities/haptics";
 
 export default function FavouriteButton({
   apiName,
@@ -18,7 +19,14 @@ export default function FavouriteButton({
   return (
     <button
       className={`btn btn-soft btn-accent btn-square transition active:scale-110 ${className} ${isFavourite && "btn-active"} ${isFavourite && `hover:[&_.heart-icon]:hidden hover:[&_.heartbreak-icon]:inline-block`}`}
-      onClick={() => toggleFavourite(apiName, GameId)}
+      onClick={() => {
+        if (!isFavourite) {
+          haptics.select();
+        } else {
+          haptics.unselect();
+        }
+        toggleFavourite(apiName, GameId);
+      }}
     >
       <HeartIcon
         className="heart-icon inline-block"

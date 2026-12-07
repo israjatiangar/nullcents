@@ -1,4 +1,5 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
+import { haptics } from "../utilities/haptics";
 
 export type typAccountState = "signUp" | "logIn";
 type typSetAccState = Dispatch<SetStateAction<typAccountState>>;
@@ -31,6 +32,7 @@ export default function AccountHandlerPopup({ id }: { id: string }) {
             /*@ts-ignore*/
             command="hide-popover"
             commandfor={id}
+            onClick={() => haptics.heavyTap()}
           >
             {accState === "signUp" ? "Sign Up" : "Login"}
           </button>
@@ -39,6 +41,7 @@ export default function AccountHandlerPopup({ id }: { id: string }) {
             /*@ts-ignore*/
             command="hide-popover"
             commandfor={id}
+            onClick={() => haptics.heavyTap()}
           >
             Close
           </button>

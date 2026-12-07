@@ -1,5 +1,6 @@
 import { API } from "../../utilities/apiHelper";
 import { getLocaleDateString } from "../../utilities/DateAndTimeHelper";
+import { haptics } from "../../utilities/haptics";
 import FavouriteButton from "../FavouriteButton";
 
 /** Return Daisy UI Cards with type typGamerPower  */
@@ -43,10 +44,18 @@ export default function GamerPowerCard({ game }: { game: typGamerPower }) {
         </p>
       </div>
       <div className="card-actions">
-        <a className="btn btn-soft btn-primary" href={game.open_giveaway_url}>
+        <a
+          className="btn btn-soft btn-primary"
+          href={game.open_giveaway_url}
+          onClick={() => haptics.heavyTap()}
+        >
           Claim Offer
         </a>
-        <a className="btn btn-soft btn-neutral" href={game.gamerpower_url}>
+        <a
+          className="btn btn-soft btn-neutral"
+          href={game.gamerpower_url}
+          onClick={() => haptics.tap()}
+        >
           Learn More
         </a>
       </div>

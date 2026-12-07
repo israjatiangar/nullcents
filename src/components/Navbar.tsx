@@ -7,6 +7,7 @@ import {
 } from "@phosphor-icons/react";
 import { lazy } from "react";
 import { useNavigate, useLocation } from "react-router";
+import { haptics } from "../utilities/haptics";
 const AccountHandlerPopup = lazy(() => import("./AccountHandlerPopup"));
 
 const navLinks: Array<{ name: string; path: string; icon: Icon }> = [
@@ -33,7 +34,10 @@ export default function Navbar() {
       <nav className="navbar flex">
         <span className="flex-1">
           <a
-            onClick={() => navigateTo("/")}
+            onClick={() => {
+              haptics.tap();
+              navigateTo("/");
+            }}
             className="btn btn-soft btn-primary text-xl"
           >
             <span className="inline-block font-mono">Null Cents</span>
@@ -45,6 +49,7 @@ export default function Navbar() {
         <AccountHandlerPopup id={"Account_Handler_Form"} />
         <button
           className="btn btn-soft btn-accent"
+          onClick={() => haptics.tap()}
           //@ts-ignore
           command="toggle-popover"
           commandFor="Account_Handler_Form"
@@ -68,6 +73,7 @@ export function NavDock() {
             className={active ? "dock-active text-primary" : ""}
             key={index}
             onClick={() => {
+              haptics.lightTap();
               if (!active) return navigateTo(item.path);
               return scrollTo({ top: 0 });
             }}
