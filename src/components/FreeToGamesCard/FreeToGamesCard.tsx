@@ -5,9 +5,9 @@ export default function FreeToGamesCard({ card }: { card: typFreeToGames }) {
   return (
     card && (
       <article className="card sm:card-side bg-base-200 hover:outline-primary max-h-auto relative overflow-clip outline-1 duration-200 hover:outline-2 hover:[&_img]:scale-105">
-        <figure className="flex-1 overflow-clip md:aspect-square">
+        <figure className="flex-1 overflow-clip">
           <img
-            className="h-full w-full object-cover duration-300"
+            className="h-full w-full object-cover duration-300 md:aspect-square"
             src={card.thumbnail}
             alt="Movie"
             loading="lazy"
@@ -15,10 +15,10 @@ export default function FreeToGamesCard({ card }: { card: typFreeToGames }) {
         </figure>
         <div className="card-body flex-1">
           <h2 className="card-title line-clamp-1">{card.title}</h2>
-          <p className="space-y-2 space-x-2 text-xs text-pretty">
+          <p className="space-y-2 space-x-2 text-pretty">
             {card.platform.split(",").map((item, index) => (
               <span
-                className="badge badge-sm badge-primary badge-soft"
+                className="badge badge-sm badge-primary badge-soft text-xs"
                 key={index}
               >
                 {item}
@@ -26,25 +26,27 @@ export default function FreeToGamesCard({ card }: { card: typFreeToGames }) {
             ))}
             <br />
             {card.publisher === card.developer ? (
-              <span>
+              <span className="text-xs">
                 Developed And Published by{" "}
                 <strong className="text-primary">{card.publisher}</strong>
               </span>
             ) : (
               <>
-                <span>
+                <span className="text-xs">
                   Published by{" "}
                   <strong className="text-primary">{card.publisher}</strong>
                 </span>
                 <br />
-                <span>
+                <span className="text-xs">
                   Developed by{" "}
                   <strong className="text-primary">{card.developer}</strong>
                 </span>
               </>
             )}
+            <span className="line-clamp-4 text-pretty">
+              {card.short_description}
+            </span>
           </p>
-          <p className="line-clamp-4 text-pretty">{card.short_description}</p>
           <div className="card-actions sm:justify-end">
             <a className="btn btn-primary" href={card.game_url} target="_blank">
               See Game

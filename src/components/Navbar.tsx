@@ -68,8 +68,8 @@ export function NavDock() {
             className={active ? "dock-active text-primary" : ""}
             key={index}
             onClick={() => {
-              if (!active) navigateTo(item.path);
-              else scrollTo({ top: 0 });
+              if (!active) return navigateTo(item.path);
+              return scrollTo({ top: 0 });
             }}
           >
             <item.icon
