@@ -52,7 +52,7 @@ export default function FreeToGamesPage() {
           {displayList.length <= 0 && <GamerPowerCardError />}
           {displayList.map((card, index) => (
             <Suspense fallback={<FreeToGamesCardSkeleton />} key={index}>
-              <GamerPowerCard game={card} key={index} />
+              <GamerPowerCard card={card} key={index} />
             </Suspense>
           ))}
         </div>

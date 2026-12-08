@@ -41,7 +41,7 @@ export default function FavouritePage() {
           <div className="mx-auto grid grid-cols-1 gap-4 px-2 sm:grid-cols-2 md:grid-cols-3">
             {favouriteGamePower.map((favGame, index) => (
               <Suspense fallback={<GamerPowerCardSkeleton />} key={index}>
-                <GamerPowerCard game={favGame} />
+                <GamerPowerCard card={favGame} />
               </Suspense>
             ))}
           </div>

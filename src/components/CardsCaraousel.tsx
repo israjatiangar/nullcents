@@ -16,12 +16,12 @@ export default function CardsCaraousel() {
       <div className="carousel carousel-center md:carousel-start rounded-box w-full space-x-4">
         {gamerPowerList.length <= 0 && <GamerPowerCardError />}
         {gamerPowerList &&
-          gamerPowerList.map((game, index) => {
+          gamerPowerList.map((card, index) => {
             return (
               index < 10 && (
                 <Suspense key={index} fallback={<GamerPowerCardSkeleton />}>
                   <div className="carousel-item w-full max-w-sm" key={index}>
-                    <GamerPowerCard game={game} />
+                    <GamerPowerCard card={card} />
                   </div>
                 </Suspense>
               )

@@ -8,11 +8,14 @@ import { GamesListContext } from "../../contexts/GamesListContext";
 import FavouriteButton from "../FavouriteButton";
 import { API } from "../../utilities/apiHelper";
 import { HeroBannerError } from "./HeroBannerSkeleton";
+import { FavouriteContext } from "../../contexts/FavouriteContext";
+import { haptics } from "../../utilities/haptics";
 
 export default function HeroBanner() {
   const today = new Date().toDateString();
   const now = getCurrentDate();
   const { gamerPowerList } = useContext(GamesListContext);
+  const { toggleFavourite } = useContext(FavouriteContext);
 
   const heroBannerList = useMemo(() => {
     const now = getCurrentDate();
@@ -43,6 +46,12 @@ export default function HeroBanner() {
   if (heroBannerList.length <= 0) {
     return <HeroBannerError />;
   }
+
+  function dbClick() {
+    haptics.select();
+    toggleFavourite(API.name.GamerPower, heroBannerList[count].id);
+  }
+
   return !featured ? null : (
     <article
       className="hero rounded-selector relative h-[75dvh] bg-size-[100%_100%] pb-4 duration-500 hover:bg-size-[105%_105%]"
@@ -52,6 +61,7 @@ export default function HeroBanner() {
         backgroundRepeat: "no-repeat",
         backgroundSize: "cover",
       }}
+      onDoubleClick={() => dbClick()}
     >
       <div className="hero-content w-full place-content-start place-items-end place-self-end">
         <div className="flex flex-col gap-2 md:w-1/2">

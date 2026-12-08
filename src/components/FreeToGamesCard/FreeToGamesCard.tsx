@@ -1,11 +1,21 @@
+import { useContext } from "react";
 import { API } from "../../utilities/apiHelper";
 import { haptics } from "../../utilities/haptics";
 import FavouriteButton from "../FavouriteButton";
+import { FavouriteContext } from "../../contexts/FavouriteContext";
 
 export default function FreeToGamesCard({ card }: { card: typFreeToGames }) {
+  const { toggleFavourite } = useContext(FavouriteContext);
+  function dbClick() {
+    haptics.select();
+    toggleFavourite(API.name.FreeToGame, card.id);
+  }
   return (
     card && (
-      <article className="card sm:card-side bg-base-200 hover:outline-primary max-h-auto relative overflow-clip outline-1 duration-200 hover:outline-2 hover:[&_img]:scale-105">
+      <article
+        className="card sm:card-side bg-base-200 hover:outline-primary max-h-auto relative overflow-clip outline-1 duration-200 hover:outline-2 hover:[&_img]:scale-105"
+        onDoubleClick={() => dbClick()}
+      >
         <figure className="flex-1 overflow-clip">
           <img
             className="h-full w-full object-cover duration-300 md:aspect-square"
